@@ -2,6 +2,11 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"]
-    }
-  }
+    },
+    "typeRoots": ["./src/types"]
+  },
+  "include": [
+    "src/**/*",
+    "src/types/**/*"
+  ]
 }

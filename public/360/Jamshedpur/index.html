@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Street View Panorama</title>
+    <style>
+      /* Full-screen panorama */
+      #pano {
+        height: 100%;
+        width: 100%;
+      }
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Only Street View container -->
+    <div id="pano"></div>
+
+    <script>
+      function initialize() {
+        // Location: Fenway Park (Boston) – you can change to your own coordinates
+        const fenway = { lat: 22.809819, lng: 86.195287 };
+
+        // Create Street View Panorama directly
+        new google.maps.StreetViewPanorama(
+          document.getElementById("pano"),
+          {
+            position: fenway,
+            pov: { heading: 34, pitch: 10 }, // camera direction
+            zoom: 1
+          }
+        );
+      }
+
+      window.initialize = initialize;
+    </script>
+
+    <!-- Load Google Maps JavaScript API -->
+    <script
+      async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBZ4brE0x4RrJbfLrhfq7FcA0Au4ONk4Nc&callback=initialize">
+    </script>
+  </body>
+</html>
